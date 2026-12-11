@@ -1,5 +1,5 @@
 {
-  "schema": "sharnou-project/2",
+  "schema": "sharnou-project/3",
   "canonical_identity": {
     "project_id": "honour-war",
     "project_name": "Honour War",
@@ -14,7 +14,7 @@
   "ide": {
     "id": "Sharnou-IDE",
     "repository": "https://github.com/Sharnou/Sharnou-IDE",
-    "mode": "authoritative-and-exclusive"
+    "mode": "optional-authoring-client"
   },
   "engine": {
     "id": "SharnouEngine",
@@ -95,5 +95,25 @@
       "save/progression state"
     ],
     "output": "Build/Runtime/honour-war.generated.json"
+  },
+  "launch_contract": {
+    "development_entrypoint": "SharnouEngine.exe",
+    "direct_engine_launch_required": true,
+    "local_folder_workspace_required": true,
+    "ide_required_for_engine_launch": false,
+    "player_entrypoint": "HonourWar.exe",
+    "player_entrypoint_requires_engine_or_ide": false,
+    "qualification_status": "TARGET_NOT_YET_QUALIFIED",
+    "implementation_gates": [
+      "#101",
+      "#102",
+      "#115",
+      "#118",
+      "#83",
+      "#88",
+      "#89",
+      "#76",
+      "#96"
+    ]
   }
 }

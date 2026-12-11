@@ -1,6 +1,6 @@
 # Honour War — canonical Sharnou Engine project
 
-Honour War (honour-war) is developed and run exclusively through **Sharnou-IDE -> SharnouEngine**.
+Honour War (honour-war) is a canonical Sharnou Engine game project. Sharnou-IDE is an optional authoring/migration/review client; SharnouEngine is the game runtime and the target direct developer entry point. The final player delivery target is a standalone `HonourWar.exe` package.
 
 - Game: 3D HD MMORPG/ARPG
 - Platform: Windows 64-bit
@@ -9,9 +9,14 @@ Honour War (honour-war) is developed and run exclusively through **Sharnou-IDE -
 - Protocol: Sharnou Project Protocol (SPP)
 - Movement: Ragnarok Online-style click-to-move; no WASD
 
-## Exclusive stack
+## Product authority and launch contract
 
-Sharnou-IDE is the only authoring/controller IDE for Honour War. SharnouEngine is the only Honour War game/runtime engine. No Unity, Unreal Engine, Visual Studio, MSBuild, Windows SDK development installation, CMake, vcpkg, or unrelated external programming-tool download is part of the active Honour War path.
+- SharnouEngine.exe is the required direct developer entry point and must eventually own local-project selection, workspace and integrated workbench.
+- Sharnou-IDE remains an optional Sharnou-owned authoring and review client. Its SPP/compiler/runtime bridge is a convenience workflow, not a prerequisite for Engine launch.
+- HonourWar.exe (or the project-named standalone package) is the player delivery target and must run without SharnouEngine.exe or Sharnou-IDE.
+- Current qualification status: direct Engine project/workbench workflow and standalone HonourWar.exe are not yet qualified. See #94, #101, #115 and #118.
+
+No Unity, Unreal Engine, Visual Studio, MSBuild, Windows SDK development installation, CMake, vcpkg, or unrelated external programming-tool download is part of the active Sharnou toolchain path.
 
 There is no automatic daily/background Honour War update system.
 
@@ -33,15 +38,17 @@ AVIF-only applies to shipped raster/2D visuals. It does not reject glTF/GLB or K
 
 FBX/OBJ remain approved source/interchange model inputs. They are converted before canonical runtime delivery. Other source formats may also enter through the Sharnou-IDE universal intake boundary when a registered adapter is available.
 
-## Standalone runtime build
+## Current Engine build orchestration and final player package
 
-Use `Complete-Runtime.ps1` as the canonical local runtime entrypoint. It validates the Sharnou-IDE/SPP contracts, generates the Honour War runtime scene plan, invokes the standalone SharnouEngine compiler, verifies the resulting Windows x64 PE, rebuilds the runtime registry/resource cache, and runs native engine self-test plus runtime-test. The build fails closed when the self-contained Sharnou compiler is absent; it never downloads a replacement compiler or external engine toolchain.
+`Complete-Runtime.ps1` is the current optional IDE/tooling orchestration path. It validates project/SPP metadata, generates runtime descriptors, invokes the Engine build script, checks the resulting `SharnouEngine.exe` PE identity and runs the Engine's diagnostic commands. It is not proof of a completed Honour War game executable, and it does not currently produce `HonourWar.exe`.
 
-The native engine runtime also consumes generated glTF bootstrap scenes and validates their KTX2/KHR_texture_basisu contract. Final authored meshes/textures must replace bootstrap content before a production-art runtime claim is made.
+The Engine compiler/source-language and build/import path remains gated by #83/#88/#89/#76. Final player packaging as an independent `HonourWar.exe` is governed by #115 and remains NOT QUALIFIED. The final package must not require either authoring application.
+
+The current Engine source uses a constrained generated-scene/bootstrap intake. Production glTF/GLB parsing, KTX2/Basis decoding/transcoding and GPU residency remain separate gates (#129 and #72).
 
 ## Automatic Honour War / SharnouEngine jobs
 
-The Sharnou-IDE handoff is designed to automatically perform the necessary project/asset work:
+When the user chooses the optional Sharnou-IDE workflow, that handoff is designed to perform project/asset work such as:
 
 - format detection and validation
 - source preservation and provenance hashing

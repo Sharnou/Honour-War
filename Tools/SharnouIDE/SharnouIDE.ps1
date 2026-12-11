@@ -87,8 +87,8 @@ if ($Command -eq "validate") {
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $avifPolicyPath
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     Write-Host "PASS: canonical project = honour-war."
-    Write-Host "PASS: authoring authority = Sharnou-IDE."
-    Write-Host "PASS: runtime authority = SharnouEngine."
+    Write-Host "PASS: optional SPP authoring client = Sharnou-IDE."
+    Write-Host "PASS: game runtime owner = SharnouEngine."
     Write-Host "PASS: any asset input format accepted; SharnouEngine performs automatic conversion/validation."
     Write-Host "PASS: external tool download/bootstrap = disabled."
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $compilerPath -Source $sppSource -Output $programPath
