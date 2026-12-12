@@ -24,7 +24,7 @@ There is no automatic daily/background Honour War update system.
 
 The canonical project files under Tools/SharnouIDE/ bind the repository to project id honour-war, Sharnou-IDE, and SharnouEngine.
 
-Sharnou-IDE accepts any supplied source format at the intake boundary. It detects/classifies inputs, preserves originals, creates the required conversion/import job, and hands canonicalized output to SharnouEngine for validation. Unknown formats are preserved for inspection instead of silently discarded.
+SharnouEngine owns the authoritative project and asset-intake policy. Sharnou-IDE may submit supported source files through an optional, registered adapter workflow. The Engine preserves originals, verifies provenance, validates source containers and performs an explicit cook job. FBX/OBJ are not admitted until a Sharnou-owned importer is registered and independently qualified. Unknown formats may be preserved for inspection, but are not silently converted or admitted to generation/runtime.
 
 ## Canonical asset source and cooked-runtime policy
 
