@@ -23,44 +23,60 @@
     "runtime-launch"
   ],
   "asset_policy": {
-    "accepted_input_formats": "*",
-    "conversion": "automatic",
+    "registered_source_intake_only": true,
+    "conversion": "explicit-cook-job-only",
     "preserve_original_sources": true,
-    "accepted_generated_raster_formats": [
-      ".AVIF"
-    ],
-    "runtime_3d_scene_formats": [
+    "source_geometry_formats": [
       ".gltf",
       ".glb"
     ],
-    "runtime_3d_texture_formats": [
+    "source_texture_formats": [
       ".ktx2"
     ],
-    "runtime_2d_formats": [
+    "cooked_runtime_geometry": "VERSIONED_SHARNOU_NATIVE_GEOMETRY_PACKAGE",
+    "cooked_runtime_texture": "VERSIONED_ENGINE_NATIVE_OR_GPU_NATIVE_COOKED_TEXTURE",
+    "texture_pipeline_stages": [
+      "CONTAINER_VALIDATION",
+      "FORMAT_TRANSCODE_OR_SELECTION",
+      "MIP_AND_COLORSPACE_VALIDATION",
+      "ENGINE_RESOURCE_CREATION",
+      "GPU_UPLOAD"
+    ],
+    "raster_output_formats": [
       ".avif"
     ],
-    "source_model_intake": [
+    "raster_output_scope": [
+      "RASTER",
+      "2D",
+      "UI"
+    ],
+    "conditional_source_model_intake": [
       ".fbx",
       ".obj"
-    ]
+    ],
+    "source_model_adapter_requirement": "REGISTERED_SHARNOU_OWNED_IMPORTER_MUST_BE_INDEPENDENTLY_QUALIFIED",
+    "qualified_fbx_obj_importer_currently_established": false,
+    "unknown_input": "preserve-for-inspection-only",
+    "silent_conversion": false
   },
   "formats": {
-    "3d_scene": [
+    "geometry_source_inputs": [
       ".gltf",
       ".glb"
     ],
-    "3d_textures": [
+    "texture_source_inputs": [
       ".ktx2"
     ],
-    "ui_2d": [
+    "cooked_runtime_geometry": "VERSIONED_SHARNOU_NATIVE_GEOMETRY_PACKAGE",
+    "cooked_runtime_texture": "VERSIONED_ENGINE_NATIVE_OR_GPU_NATIVE_COOKED_TEXTURE",
+    "raster_2d_ui": [
       ".avif"
     ],
-    "source_models": [
+    "conditional_model_source_inputs": [
       ".fbx",
       ".obj"
     ],
-    "source_intake": "any-registered-format",
-    "unknown_input": "preserve-and-inspect"
+    "conditional_model_adapter_status": "NOT_ESTABLISHED"
   },
   "glTF_texture_extension": "KHR_texture_basisu",
   "raster_output_policy": ".AVIF only",
@@ -106,5 +122,14 @@
       "#76",
       "#96"
     ]
+  },
+  "project_schema_policy": {
+    "canonical_new_projects": "sharnou-project/2",
+    "legacy_import": "sharnou-project/1",
+    "migration": "EXPLICIT_DETERMINISTIC_NON_DESTRUCTIVE_V1_TO_V2",
+    "preserve_original": true,
+    "reject_unknown_major_versions": true,
+    "silent_coercion": false,
+    "bytecode_contract": "sharnou-bytecode/1"
   }
 }
