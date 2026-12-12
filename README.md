@@ -26,17 +26,16 @@ The canonical project files under Tools/SharnouIDE/ bind the repository to proje
 
 Sharnou-IDE accepts any supplied source format at the intake boundary. It detects/classifies inputs, preserves originals, creates the required conversion/import job, and hands canonicalized output to SharnouEngine for validation. Unknown formats are preserved for inspection instead of silently discarded.
 
-## Canonical runtime asset strategy
+## Canonical asset source and cooked-runtime policy
 
-The asset strategy is complementary rather than mutually exclusive:
+Asset source containers and final runtime packages are separate contract layers:
 
-- **glTF 2.x (.gltf, .glb)** — 3D scene/model containers for meshes, nodes, skins and animations.
-- **KTX2 (.ktx2)** — compressed GPU-facing 3D material textures using Basis Universal; glTF references them through `KHR_texture_basisu`.
-- **AVIF (.avif)** — the shipped raster/2D visual format for UI, HUD, icons, portraits, cards, menus, backgrounds, skyboxes and distribution imagery.
+- **glTF 2.x (.gltf, .glb):** accepted authored/interchange/bootstrap input for 3D scenes, meshes, nodes, skins and animation data. Validated scene content is cooked into a versioned Sharnou-native geometry/scene package before production runtime delivery. Direct glTF/GLB final-runtime delivery is not the policy.
+- **KTX2 (.ktx2):** canonical 3D texture input/cook container, including approved Basis Universal/KHR_texture_basisu profiles. Engine container validation, format selection/transcoding, mip/color-space handling, resource creation and GPU upload are distinct required stages. Direct KTX2 sampling is not assumed.
+- **AVIF (.avif):** raster/2D/UI imagery such as HUD, icons, portraits, cards, menus, loading artwork and other approved raster visuals. AVIF is not a 3D material-texture substitute.
+- **FBX/OBJ:** conditional source/interchange intake only if a Sharnou-owned importer is registered and independently qualified. No qualified FBX/OBJ importer is currently established, so these formats are preserved/archive/interchange inputs and are not admitted to active automated generation or runtime delivery.
 
-AVIF-only applies to shipped raster/2D visuals. It does not reject glTF/GLB or KTX2, which are the complementary 3D asset formats.
-
-FBX/OBJ remain approved source/interchange model inputs. They are converted before canonical runtime delivery. Other source formats may also enter through the Sharnou-IDE universal intake boundary when a registered adapter is available.
+The final active runtime uses Sharnou-native cooked geometry and a versioned Engine-native/GPU-native cooked texture representation. Each cook operation must preserve its input, record source/output SHA-256 hashes, adapter/tool identity, settings, schema/version and diagnostics. Unknown required extensions, unsupported content and malformed containers fail closed. A format being accepted as a source input does not prove its parser, importer, transcoder, GPU upload or runtime loader is implemented.
 
 ## Current Engine build orchestration and final player package
 
