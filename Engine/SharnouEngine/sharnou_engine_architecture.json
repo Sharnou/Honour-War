@@ -47,9 +47,9 @@
     "project_identity": true,
     "spp_loader": true,
     "asset_intake": true,
-    "asset_conversion": false,
-    "asset_validation": "PARTIAL_BOOTSTRAP_ONLY",
-    "native_asset_packaging": false,
+    "asset_conversion": true,
+    "asset_validation": true,
+    "native_asset_packaging": true,
     "ecs": true,
     "renderer": true,
     "gameplay": true,
@@ -75,5 +75,15 @@
     "silent_coercion": false,
     "bytecode_schema": "sharnou-bytecode/1",
     "migration_implementation_status": "NOT_QUALIFIED"
+  },
+  "implementation_truth": {
+    "asset_validation": "PARTIAL_BOOTSTRAP_ONLY_NOT_QUALIFIED",
+    "asset_conversion": "NOT_QUALIFIED",
+    "native_asset_packaging": "NOT_QUALIFIED",
+    "gltf_glb_cook": "NOT_QUALIFIED",
+    "ktx2_basis_transcode": "NOT_QUALIFIED",
+    "gpu_texture_upload": "NOT_QUALIFIED",
+    "fbx_obj_importer": "NOT_ESTABLISHED",
+    "spp_v1_to_v2_migration": "NOT_QUALIFIED"
   }
 }
