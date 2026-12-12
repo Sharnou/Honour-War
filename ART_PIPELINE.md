@@ -8,7 +8,7 @@ Every visual development cycle is manual/on-demand and begins with authoritative
 
 ## Fixed production sequence
 
-Locked Screenshot/reference inspection → visual gap register → regenerated visual brief → SharnouEngine native generation → SharnouEngine native geometry/material/animation compilation → AVIF raster visual delivery → SharnouEngine gameplay/runtime validation → real EXE screenshot → reference comparison.
+Locked Screenshot/reference inspection → visual gap register → regenerated visual brief → source asset intake (glTF/GLB geometry; KTX2 3D textures; qualified conditional FBX/OBJ adapter only) → validation and provenance → SharnouEngine native geometry/material/animation cooking and texture transcode/resource upload → AVIF raster/2D/UI delivery → SharnouEngine gameplay/runtime validation → real EXE screenshot → reference comparison.
 
 ## Permanent exclusions
 
@@ -22,34 +22,24 @@ Locked Screenshot/reference inspection → visual gap register → regenerated v
 - Development cycles are manual/on-demand; this contract does not reactivate an unattended daily-upgrade system.
 - Futuristic/scifi machinery, robots, transformers, factories, rockets and space presentation are excluded from the game identity.
 
-## AVIF-only runtime visual rule
+## Asset source and cooked-runtime boundary
 
-The .avif file format is the only approved shipped raster/visual asset format.
+The owner-approved asset contract distinguishes authored/interchange inputs from final runtime delivery:
 
-AVIF is used for:
-- UI and HUD artwork
-- menu and loading artwork
-- icons and item/skill/card artwork
-- character/monster/pet portrait artwork
-- sky/background/distribution artwork
-- rendered visual-reference frames and gameplay evidence
+- glTF/GLB are accepted 3D scene/geometry/skin/animation source containers. They are validated and cooked to a versioned Sharnou-native geometry/scene representation. They are not the final active runtime container.
+- KTX2 is the canonical 3D texture intake/cook container. Container validation, format selection/transcoding, mip and color-space policy, Engine resource creation and GPU upload are separate gates. No direct KTX2 runtime sampling claim is implied.
+- AVIF is the shipped raster/2D/UI image format. It is not a substitute for 3D material textures, normal maps or other material inputs.
+- FBX/OBJ are conditional source/interchange formats only after a Sharnou-owned importer is registered and independently qualified. No such importer is currently established; historical FBX/OBJ are preserved as archive/reference material only until that qualification exists.
 
-The following are permanently rejected from active runtime visual delivery:
-- .gltf
-- .glb
-- .ktx2
-- .png
-- .jpg
-- .jpeg
-- .webp
-- .gif
-- .bmp
-- .tga
-- .dds
+The following are not final active runtime delivery formats: glTF, GLB, KTX2, FBX, OBJ, PNG, JPG/JPEG, WEBP, GIF, BMP, TGA and DDS. This does not reject glTF/GLB/KTX2 as source/cook inputs under their explicit roles above. Every conversion is non-destructive, versioned and provenance-bound.
 
-FBX/OBJ are not part of the active generation pipeline. Historical files, where present, are archive/reference material only.
-
-Sharnou Engine geometry is an engine-native compiled runtime representation; it is not represented as a GLTF/GLB container. AVIF therefore governs the shipped raster/visual payloads rather than pretending a 2D image container is a 3D mesh container.
+AVIF remains the approved shipped raster format for:
+- UI and HUD artwork;
+- menus and loading artwork;
+- icons and item/skill/card artwork;
+- character/monster/pet portraits;
+- sky/background/distribution artwork;
+- rendered visual-reference frames and gameplay evidence.
 
 ## Visual RAG first
 
@@ -59,11 +49,11 @@ Every visual pass starts with reference analysis. The analysis compares the curr
 
 SharnouEngine is the only active Honour War asset generator. Characters, monsters, pets, equipment, maps, props, VFX, animation metadata and runtime scene content are generated/compiled by SharnouEngine from the canonical game data and locked visual references.
 
-External art generators and DCC pipelines are not active dependencies. Historical FBX/OBJ/Neural4D/Blender material may remain only as archived recovery/reference material and must not be consumed by the active generation path.
+External art generators and DCC pipelines are not active dependencies. No FBX/OBJ importer is currently registered or qualified. Historical FBX/OBJ/Neural4D/Blender material remains archive/reference data unless a Sharnou-owned importer is separately implemented and accepted.
 
 ## Sharnou Engine import
 
-Production geometry is processed into Sharnou Engine's native runtime representation and assigned native materials. Each asset receives a stable ID, correct scale/orientation, material slots, collision plan, LOD plan, animation clip list where applicable, and runtime placement/streaming metadata.
+Production glTF/GLB source geometry is validated and cooked into Sharnou Engine's versioned native runtime representation; KTX2 source textures are validated, transcoded/selected for the target adapter, converted into Engine/GPU resources and uploaded before publication. Each cooked asset receives a stable ID, source/output hashes, correct scale/orientation, material slots, collision plan, LOD plan, animation clip list where applicable, cook settings/version, runtime placement/streaming metadata and diagnostics. This pipeline is a target until each stage passes its own runtime acceptance.
 
 ## World standard
 
