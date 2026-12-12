@@ -3,7 +3,7 @@
   "engine": "SharnouEngine",
   "game": "Honour War",
   "canonical_project_id": "honour-war",
-  "authoring_controller": "Sharnou-IDE",
+  "authoring_controller": "Sharnou-IDE (optional)",
   "runtime_authority": "SharnouEngine",
   "runtime": {
     "native": true,
@@ -11,50 +11,37 @@
     "target_style": "3D HD MMORPG/ARPG"
   },
   "asset_pipeline": {
-    "accepted_input_formats": "*",
-    "automatic_conversion": true,
-    "native_output": "SharnouEngine-native compiled asset package",
-    "format_neutral_ingestion": true,
-    "source_examples": [
+    "registered_source_adapters_only": true,
+    "source_geometry_inputs": [
       ".gltf",
-      ".glb",
-      ".ktx2",
-      ".avif",
-      ".png",
-      ".jpg",
-      ".jpeg",
-      ".webp",
-      ".fbx",
-      ".obj",
-      ".tga",
-      ".dds",
-      ".bmp",
-      ".gif",
-      ".wav",
-      ".ogg",
-      ".mp3"
+      ".glb"
     ],
-    "unknown_extensions": "classify-and-route; reject only when the engine cannot safely parse the source",
-    "runtime_asset_strategy": {
-      "scene_containers": [
-        ".gltf",
-        ".glb"
-      ],
-      "three_d_textures": [
-        ".ktx2"
-      ],
-      "two_d_visuals": [
-        ".avif"
-      ],
-      "glTF_texture_extension": "KHR_texture_basisu",
-      "raster_visual_policy": ".AVIF only"
-    },
-    "source_model_intake": [
+    "geometry_source_role": "AUTHORED_INTERCHANGE_AND_BOOTSTRAP_INPUT",
+    "source_texture_inputs": [
+      ".ktx2"
+    ],
+    "texture_source_role": "CANONICAL_3D_TEXTURE_INPUT_AND_COOK_CONTAINER",
+    "cooked_runtime_geometry": "VERSIONED_SHARNOU_NATIVE_GEOMETRY_PACKAGE",
+    "cooked_runtime_texture": "VERSIONED_ENGINE_NATIVE_OR_GPU_NATIVE_COOKED_TEXTURE",
+    "texture_pipeline_stages": [
+      "CONTAINER_VALIDATION",
+      "FORMAT_TRANSCODE_OR_SELECTION",
+      "MIP_AND_COLORSPACE_VALIDATION",
+      "ENGINE_RESOURCE_CREATION",
+      "GPU_UPLOAD"
+    ],
+    "raster_2d_ui": [
+      ".avif"
+    ],
+    "conditional_model_source_inputs": [
       ".fbx",
       ".obj"
     ],
-    "source_asset_intake": "any-registered-format",
-    "original_sources_preserved": true
+    "model_source_adapter_requirement": "REGISTERED_SHARNOU_OWNED_IMPORTER_MUST_BE_INDEPENDENTLY_QUALIFIED",
+    "qualified_fbx_obj_importer_currently_established": false,
+    "preserve_original_sources": true,
+    "unknown_required_content": "REJECT",
+    "provenance_required": true
   },
   "core_subsystems": {
     "project_identity": true,
@@ -75,5 +62,28 @@
     "automatic_programming_tool_downloads": false,
     "automatic_toolchain_downloads": false,
     "automatic_toolchain_selection": false
+  },
+  "product_entrypoint": "SharnouEngine.exe",
+  "direct_engine_launch_required": true,
+  "ide_required_for_engine_launch": false,
+  "project_schema_compatibility": {
+    "canonical_new_project_schema": "sharnou-project/2",
+    "legacy_import_schema": "sharnou-project/1",
+    "migration": "EXPLICIT_DETERMINISTIC_NON_DESTRUCTIVE_V1_TO_V2",
+    "preserve_original": true,
+    "reject_unknown_major_versions": true,
+    "silent_coercion": false,
+    "bytecode_schema": "sharnou-bytecode/1",
+    "migration_implementation_status": "NOT_QUALIFIED"
+  },
+  "implementation_truth": {
+    "asset_validation": "PARTIAL_BOOTSTRAP_ONLY_NOT_QUALIFIED",
+    "asset_conversion": "NOT_QUALIFIED",
+    "native_asset_packaging": "NOT_QUALIFIED",
+    "gltf_glb_cook": "NOT_QUALIFIED",
+    "ktx2_basis_transcode": "NOT_QUALIFIED",
+    "gpu_texture_upload": "NOT_QUALIFIED",
+    "fbx_obj_importer": "NOT_ESTABLISHED",
+    "spp_v1_to_v2_migration": "NOT_QUALIFIED"
   }
 }

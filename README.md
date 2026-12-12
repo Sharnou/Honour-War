@@ -1,6 +1,6 @@
 # Honour War — canonical Sharnou Engine project
 
-Honour War (honour-war) is developed and run exclusively through **Sharnou-IDE -> SharnouEngine**.
+Honour War (honour-war) is a canonical Sharnou Engine game project. Sharnou-IDE is an optional authoring/migration/review client; SharnouEngine is the game runtime and the target direct developer entry point. The final player delivery target is a standalone `HonourWar.exe` package.
 
 - Game: 3D HD MMORPG/ARPG
 - Platform: Windows 64-bit
@@ -9,9 +9,14 @@ Honour War (honour-war) is developed and run exclusively through **Sharnou-IDE -
 - Protocol: Sharnou Project Protocol (SPP)
 - Movement: Ragnarok Online-style click-to-move; no WASD
 
-## Exclusive stack
+## Product authority and launch contract
 
-Sharnou-IDE is the only authoring/controller IDE for Honour War. SharnouEngine is the only Honour War game/runtime engine. No Unity, Unreal Engine, Visual Studio, MSBuild, Windows SDK development installation, CMake, vcpkg, or unrelated external programming-tool download is part of the active Honour War path.
+- SharnouEngine.exe is the required direct developer entry point and must eventually own local-project selection, workspace and integrated workbench.
+- Sharnou-IDE remains an optional Sharnou-owned authoring and review client. Its SPP/compiler/runtime bridge is a convenience workflow, not a prerequisite for Engine launch.
+- HonourWar.exe (or the project-named standalone package) is the player delivery target and must run without SharnouEngine.exe or Sharnou-IDE.
+- Current qualification status: direct Engine project/workbench workflow and standalone HonourWar.exe are not yet qualified. See #94, #101, #115 and #118.
+
+No Unity, Unreal Engine, Visual Studio, MSBuild, Windows SDK development installation, CMake, vcpkg, or unrelated external programming-tool download is part of the active Sharnou toolchain path.
 
 There is no automatic daily/background Honour War update system.
 
@@ -19,29 +24,30 @@ There is no automatic daily/background Honour War update system.
 
 The canonical project files under Tools/SharnouIDE/ bind the repository to project id honour-war, Sharnou-IDE, and SharnouEngine.
 
-Sharnou-IDE accepts any supplied source format at the intake boundary. It detects/classifies inputs, preserves originals, creates the required conversion/import job, and hands canonicalized output to SharnouEngine for validation. Unknown formats are preserved for inspection instead of silently discarded.
+SharnouEngine owns the authoritative project and asset-intake policy. Sharnou-IDE may submit supported source files through an optional, registered adapter workflow. The Engine preserves originals, verifies provenance, validates source containers and performs an explicit cook job. FBX/OBJ are not admitted until a Sharnou-owned importer is registered and independently qualified. Unknown formats may be preserved for inspection, but are not silently converted or admitted to generation/runtime.
 
-## Canonical runtime asset strategy
+## Canonical asset source and cooked-runtime policy
 
-The asset strategy is complementary rather than mutually exclusive:
+Asset source containers and final runtime packages are separate contract layers:
 
-- **glTF 2.x (.gltf, .glb)** — 3D scene/model containers for meshes, nodes, skins and animations.
-- **KTX2 (.ktx2)** — compressed GPU-facing 3D material textures using Basis Universal; glTF references them through `KHR_texture_basisu`.
-- **AVIF (.avif)** — the shipped raster/2D visual format for UI, HUD, icons, portraits, cards, menus, backgrounds, skyboxes and distribution imagery.
+- **glTF 2.x (.gltf, .glb):** accepted authored/interchange/bootstrap input for 3D scenes, meshes, nodes, skins and animation data. Validated scene content is cooked into a versioned Sharnou-native geometry/scene package before production runtime delivery. Direct glTF/GLB final-runtime delivery is not the policy.
+- **KTX2 (.ktx2):** canonical 3D texture input/cook container, including approved Basis Universal/KHR_texture_basisu profiles. Engine container validation, format selection/transcoding, mip/color-space handling, resource creation and GPU upload are distinct required stages. Direct KTX2 sampling is not assumed.
+- **AVIF (.avif):** raster/2D/UI imagery such as HUD, icons, portraits, cards, menus, loading artwork and other approved raster visuals. AVIF is not a 3D material-texture substitute.
+- **FBX/OBJ:** conditional source/interchange intake only if a Sharnou-owned importer is registered and independently qualified. No qualified FBX/OBJ importer is currently established, so these formats are preserved/archive/interchange inputs and are not admitted to active automated generation or runtime delivery.
 
-AVIF-only applies to shipped raster/2D visuals. It does not reject glTF/GLB or KTX2, which are the complementary 3D asset formats.
+The final active runtime uses Sharnou-native cooked geometry and a versioned Engine-native/GPU-native cooked texture representation. Each cook operation must preserve its input, record source/output SHA-256 hashes, adapter/tool identity, settings, schema/version and diagnostics. Unknown required extensions, unsupported content and malformed containers fail closed. A format being accepted as a source input does not prove its parser, importer, transcoder, GPU upload or runtime loader is implemented.
 
-FBX/OBJ remain approved source/interchange model inputs. They are converted before canonical runtime delivery. Other source formats may also enter through the Sharnou-IDE universal intake boundary when a registered adapter is available.
+## Current Engine build orchestration and final player package
 
-## Standalone runtime build
+`Complete-Runtime.ps1` is the current optional IDE/tooling orchestration path. It validates project/SPP metadata, generates runtime descriptors, invokes the Engine build script, checks the resulting `SharnouEngine.exe` PE identity and runs the Engine's diagnostic commands. It is not proof of a completed Honour War game executable, and it does not currently produce `HonourWar.exe`.
 
-Use `Complete-Runtime.ps1` as the canonical local runtime entrypoint. It validates the Sharnou-IDE/SPP contracts, generates the Honour War runtime scene plan, invokes the standalone SharnouEngine compiler, verifies the resulting Windows x64 PE, rebuilds the runtime registry/resource cache, and runs native engine self-test plus runtime-test. The build fails closed when the self-contained Sharnou compiler is absent; it never downloads a replacement compiler or external engine toolchain.
+The Engine compiler/source-language and build/import path remains gated by #83/#88/#89/#76. Final player packaging as an independent `HonourWar.exe` is governed by #115 and remains NOT QUALIFIED. The final package must not require either authoring application.
 
-The native engine runtime also consumes generated glTF bootstrap scenes and validates their KTX2/KHR_texture_basisu contract. Final authored meshes/textures must replace bootstrap content before a production-art runtime claim is made.
+The current Engine source uses a constrained generated-scene/bootstrap intake. Production glTF/GLB parsing, KTX2/Basis decoding/transcoding and GPU residency remain separate gates (#129 and #72).
 
 ## Automatic Honour War / SharnouEngine jobs
 
-The Sharnou-IDE handoff is designed to automatically perform the necessary project/asset work:
+When the user chooses the optional Sharnou-IDE workflow, that handoff is designed to perform project/asset work such as:
 
 - format detection and validation
 - source preservation and provenance hashing

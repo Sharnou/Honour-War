@@ -24,8 +24,17 @@ if ($manifest.ide.id -ne "Sharnou-IDE") { throw "SPP IDE identity mismatch." }
 if ($manifest.engine.id -ne "SharnouEngine") { throw "SPP engine identity mismatch." }
 if ($manifest.build_policy.network_downloads -ne $false) { throw "External network bootstrap is not permitted." }
 if ($manifest.build_policy.external_tool_bootstrap -ne $false) { throw "External tool bootstrap is not permitted." }
-if ($manifest.asset_format_policy.accepted_input_formats -ne "*") { throw "Format-neutral asset input policy is missing." }
-if ($manifest.asset_format_policy.automatic_conversion -ne $true) { throw "Automatic asset conversion policy is missing." }
+$assetPolicy = $manifest.asset_format_policy
+if ($assetPolicy.source_asset_intake -ne "registered-format-adapters-only") { throw "Registered source-adapter policy is missing." }
+if (@($assetPolicy.source_geometry_formats).Count -ne 2 -or @($assetPolicy.source_geometry_formats) -notcontains ".gltf" -or @($assetPolicy.source_geometry_formats) -notcontains ".glb") { throw "glTF/GLB source-input policy is invalid." }
+if (@($assetPolicy.source_texture_formats).Count -ne 1 -or $assetPolicy.source_texture_formats[0] -ne ".ktx2") { throw "KTX2 source/cook policy is invalid." }
+if ($assetPolicy.cooked_runtime_geometry -ne "VERSIONED_SHARNOU_NATIVE_GEOMETRY_PACKAGE") { throw "Sharnou-native cooked geometry contract is missing." }
+if ($assetPolicy.cooked_runtime_texture -ne "VERSIONED_ENGINE_NATIVE_OR_GPU_NATIVE_COOKED_TEXTURE") { throw "Cooked texture contract is missing." }
+if ($assetPolicy.qualified_fbx_obj_importer_currently_established -ne $false) { throw "FBX/OBJ admission status must reflect the currently unqualified importer." }
+if ($assetPolicy.silent_conversion -ne $false) { throw "Silent conversion must remain disabled." }
+if ($manifest.project_schema_compatibility.canonical_new_project_schema -ne "sharnou-project/2") { throw "Canonical project schema must be sharnou-project/2." }
+if ($manifest.project_schema_compatibility.legacy_import_schema -ne "sharnou-project/1") { throw "Legacy project import schema must remain sharnou-project/1." }
+if ($manifest.project_schema_compatibility.silent_coercion -ne $false) { throw "Silent project-schema coercion must remain disabled." }
 
 $engineCandidates = @()
 foreach ($relative in $manifest.engine.runtime_candidates) { $engineCandidates += Join-Path $repoRoot $relative }
@@ -87,9 +96,11 @@ if ($Command -eq "validate") {
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $avifPolicyPath
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     Write-Host "PASS: canonical project = honour-war."
-    Write-Host "PASS: authoring authority = Sharnou-IDE."
-    Write-Host "PASS: runtime authority = SharnouEngine."
-    Write-Host "PASS: any asset input format accepted; SharnouEngine performs automatic conversion/validation."
+    Write-Host "PASS: optional SPP authoring client = Sharnou-IDE."
+    Write-Host "PASS: game runtime owner = SharnouEngine."
+    Write-Host "PASS: glTF/GLB and KTX2 are source/cook inputs; registered adapters only."
+    Write-Host "PASS: runtime geometry/textures require versioned Sharnou/Engine cooked packages."
+    Write-Host "INFO: FBX/OBJ importer is not established; those files remain preserved/archive inputs."
     Write-Host "PASS: external tool download/bootstrap = disabled."
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $compilerPath -Source $sppSource -Output $programPath
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
